@@ -1,0 +1,82 @@
+import time
+
+# Game state
+inventory = []
+game_over = False
+
+def slow_print(text):
+    for char in text:
+        print(char, end='', flush=True)
+        time.sleep(0.02)
+    print()
+
+def start_game():
+    slow_print("\n🏰 Welcome to the Treasure Quest!")
+    slow_print("You are a traveler searching for a hidden treasure.\n")
+    start_game()
+
+def village():
+    slow_print("\n📍 You are in a quiet village.")
+    slow_print("Paths lead to a forest and a cave.")
+    
+    choice = input("Where do you want to go? (forest/cave): ").lower()
+    
+    if choice == "forest":
+        forest()
+    elif choice == "cave":
+        cave()
+    else:
+        slow_print("Invalid choice. Try again.")
+        village()
+
+def forest():
+    slow_print("\n🌲 You enter the forest.")
+    slow_print("You see something shiny under a tree.")
+    
+    choice = input("Do you pick it up? (yes/no): ").lower()
+    
+    if choice == "yes":
+        slow_print("You found a mysterious key! 🔑")
+        inventory.append("key")
+    else:
+        slow_print("You leave it behind.")
+    
+    slow_print("You head back to the village.")
+    village()
+
+def cave():
+    global game_over
+    slow_print("\n🕳️ You enter a dark cave.")
+    slow_print("You find a locked treasure chest.")
+    
+    if "key" in inventory:
+        slow_print("You use the key to open the chest...")
+        slow_print("🎉 Congratulations! You found the treasure!")
+        game_over = True
+    else:
+        slow_print("The chest is locked. You need a key.")
+    
+    if not game_over:
+        choice = input("Go back to village? (yes): ").lower()
+        if choice == "yes":
+            village()
+        else:
+            cave()
+
+def play_again():
+    choice = input("\nDo you want to play again? (yes/no): ").lower()
+    if choice == "yes":
+        global inventory, game_over
+        inventory = []
+        game_over = False
+        start_game()
+    else:
+        slow_print("Thanks for playing! 👋")
+
+# Run the game
+start_game()
+
+while not game_over:
+    pass
+
+play_again()
